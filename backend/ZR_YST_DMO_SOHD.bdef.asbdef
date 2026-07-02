@@ -1,0 +1,53 @@
+managed implementation in class ZBP_R_YST_DMO_SOHD unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_YST_DMO_SOHD alias Header
+persistent table YST_DMO_SOHD
+extensible
+draft table ZYST_DMO_SOHD_D
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master( global )
+{
+  field ( mandatory : create )
+   Vbeln;
+
+  field ( readonly )
+   CreatedBy,
+   CreatedAt,
+   LocalLastChangedBy,
+   LocalLastChangedAt,
+   LastChangedAt;
+
+  field ( readonly : update ) Vbeln;
+
+  create ( features : global);
+  update;
+  delete;
+
+  static action ChkCreateAuth external 'ChkCreateAuth' result [1] zi_yspara_output;
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare;
+
+  mapping for YST_DMO_SOHD corresponding extensible
+  {
+    Vbeln = VBELN;
+    Vdatu = VDATU;
+    Auart = AUART;
+    Vkorg = VKORG;
+    Vtweg = VTWEG;
+    Spart = SPART;
+    Waerk = WAERK;
+    CreatedBy = CREATED_BY;
+    CreatedAt = CREATED_AT;
+    LocalLastChangedBy = LOCAL_LAST_CHANGED_BY;
+    LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    LastChangedAt = LAST_CHANGED_AT;
+  }
+
+}
